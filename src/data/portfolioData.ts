@@ -66,6 +66,15 @@ export const portfolioData: PortfolioData = {
       repoUrl: 'https://github.com',
       featured: false,
     },
+    {
+      id: 'proj-003',
+      title: 'Workspace',
+      description: 'The live workspace application previously integrated via micro-frontends, now available as an external link.',
+      tags: ['React', 'Vercel', 'External'],
+      imageUrl: '',
+      liveUrl: 'https://workspace-beta-one-15.vercel.app/',
+      featured: true,
+    },
   ],
   skills: [
     { category: 'Languages', skills: ['TypeScript', 'JavaScript', 'Python'] },

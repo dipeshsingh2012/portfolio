@@ -49,7 +49,7 @@ export const portfolioData: PortfolioData = {
   projects: [
     {
       id: 'proj-001',
-      title: 'Project One',
+      title: 'Imaging',
       description: 'A short description of what this project does.',
       tags: ['React', 'TypeScript', 'Vite'],
       imageUrl: '',

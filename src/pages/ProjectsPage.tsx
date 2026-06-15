@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { Container, Typography, Grid, Box, Chip, Divider } from '@mui/material'
 import { portfolioData } from '../data/portfolioData'
 import ProjectCard from '../components/ProjectCard'
@@ -12,7 +12,7 @@ export default function ProjectsPage() {
   const { projects } = portfolioData
   const [activeTag, setActiveTag] = useState<string | null>(null)
 
-  const allTags = [...new Set(projects.flatMap(p => p.tags))]
+  const allTags = useMemo(() => [...new Set(projects.flatMap(p => p.tags))], [projects])
   const filtered = filterProjects(projects, activeTag)
 
   return (

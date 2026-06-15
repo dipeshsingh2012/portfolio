@@ -33,6 +33,15 @@ export interface Experience {
   details?: string[]
 }
 
+export interface OSSContribution {
+  id: string
+  title: string
+  description: string
+  url: string
+  stars?: number
+  tech: string[]
+}
+
 export interface SkillCategory {
   category: string
   skills: string[]
@@ -41,6 +50,7 @@ export interface SkillCategory {
 export interface PortfolioData {
   personal: PersonalInfo
   projects: Project[]
+  oss: OSSContribution[]
   skills: SkillCategory[]
   experience: Experience[]
 }
@@ -53,8 +63,8 @@ export const portfolioData: PortfolioData = {
     avatarUrl: '',
     resumeUrl: '/resume.pdf',
     socials: [
-      { platform: 'github', url: 'https://github.com', label: 'GitHub' },
-      { platform: 'linkedin', url: 'https://linkedin.com', label: 'LinkedIn' },
+      { platform: 'github', url: 'https://github.com/dipeshsingh2012', label: 'GitHub' },
+      { platform: 'linkedin', url: 'https://linkedin.com/in/dipeshsingh2012', label: 'LinkedIn' },
       { platform: 'email', url: 'mailto:dipesh.singh2012@gmail.com', label: 'Email' },
     ],
   },
@@ -77,6 +87,7 @@ export const portfolioData: PortfolioData = {
       description: 'Drove migration from JAMstack to Server-Side Rendering (SSR), reducing CLS by ~30% and improving page latency for high-traffic e-commerce routes.',
       tags: ['Golang', 'React', 'SSR', 'REST APIs', 'Edge CDN'],
       imageUrl: '',
+      repoUrl: 'https://github.com/dipeshsingh2012/upsell-recommendations',
       achievements: [
         'Reduced CLS by 25-30%',
         'Lowered p95 page latency by 20-30%'
@@ -90,6 +101,7 @@ export const portfolioData: PortfolioData = {
       description: 'Engineered search functionality for workflow integration with Camunda and developed scalable APIs for a microfrontend architecture powering modular applications.',
       tags: ['Node.js', 'Express.js', 'MongoDB', 'Elasticsearch'],
       imageUrl: '',
+      repoUrl: 'https://github.com/dipeshsingh2012/workspace',
       featured: true,
     },
     {
@@ -102,7 +114,50 @@ export const portfolioData: PortfolioData = {
         'Implemented real-time chat and file upload functionality'
       ],
       imageUrl: '',
+      repoUrl: 'https://github.com/dipeshsingh2012/socket.io-tester',
       featured: false,
+    },
+  ],
+  oss: [
+    {
+      id: 'code-review-agent',
+      title: 'code-review-agent',
+      description: 'An AI-powered agent designed to automate and assist in the code review process.',
+      url: 'https://github.com/dipeshsingh2012/code-review-agent',
+      stars: 1,
+      tech: ['JavaScript', 'AI', 'Node.js'],
+    },
+    {
+      id: 'figma-mcp',
+      title: 'figma-mcp',
+      description: 'Model Context Protocol (MCP) server implementation for Figma API integration.',
+      url: 'https://github.com/dipeshsingh2012/figma-mcp',
+      stars: 0,
+      tech: ['JavaScript', 'MCP', 'Figma API'],
+    },
+    {
+      id: 'atlassian-mcp',
+      title: 'atlassian-mcp-client',
+      description: 'A Model Context Protocol (MCP) client for interacting with Atlassian services.',
+      url: 'https://github.com/dipeshsingh2012/atlassian-mcp-client',
+      stars: 0,
+      tech: ['JavaScript', 'MCP', 'Atlassian'],
+    },
+    {
+      id: 'socket-io-tester',
+      title: 'socket.io-tester',
+      description: 'An electron app to connect to a socket.io server, subscribe to topics, and send messages.',
+      url: 'https://github.com/dipeshsingh2012/socket.io-tester',
+      stars: 0,
+      tech: ['JavaScript', 'Electron', 'Socket.io'],
+    },
+    {
+      id: 'update-notifier',
+      title: 'update-notifier',
+      description: 'Update notifications for your CLI app.',
+      url: 'https://github.com/dipeshsingh2012/update-notifier',
+      stars: 0,
+      tech: ['JavaScript', 'Node.js'],
     },
   ],
   skills: [

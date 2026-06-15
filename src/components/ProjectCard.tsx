@@ -7,9 +7,14 @@ import {
   Chip,
   Button,
   Box,
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
 } from '@mui/material'
 import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import GitHubIcon from '@mui/icons-material/GitHub'
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
 import type { Project } from '../data/portfolioData'
 
 export default function ProjectCard({ project }: { project: Project }) {
@@ -31,6 +36,23 @@ export default function ProjectCard({ project }: { project: Project }) {
         <Typography variant="body2" color="text.secondary" mb={2}>
           {project.description}
         </Typography>
+
+        {project.achievements && (
+          <List dense sx={{ mb: 2, p: 0 }}>
+            {project.achievements.map((achievement, i) => (
+              <ListItem key={i} sx={{ px: 0, py: 0.25 }}>
+                <ListItemIcon sx={{ minWidth: 28 }}>
+                  <CheckCircleOutlineIcon sx={{ fontSize: 16, color: 'success.main' }} />
+                </ListItemIcon>
+                <ListItemText 
+                  primary={achievement} 
+                  primaryTypographyProps={{ variant: 'caption', fontWeight: 500 }} 
+                />
+              </ListItem>
+            ))}
+          </List>
+        )}
+
         <Box display="flex" flexWrap="wrap" gap={0.5}>
           {project.tags.map(tag => (
             <Chip key={tag} label={tag} size="small" variant="outlined" />
